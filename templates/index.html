@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APSPDCL | Smart Energy Consumption Tracker - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- 0. Global Reset and Variables --- */
+        :root {
+            --ap-blue: #004c99;      /* Deep Corporate Blue (Main Brand Color) */
+            --ap-green: #38a169;     /* Official Green/Energy Color (Department Button Highlight) */
+            --ap-light-gray: #f4f7f9;
+            --ap-dark-text: #333;
+            --ap-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --ap-footer-dark: #00264d; /* Darker base for footer */
+            --ap-footer-light: #004c99; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--ap-light-gray);
+            color: var(--ap-dark-text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- 1. Top Government Header (The Official Banner) --- */
+        .gov-header {
+            background-color: var(--ap-blue);
+            color: white;
+            padding: 10px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 50px; 
+            height: 50px;
+            margin-right: 15px;
+            background-color: white; 
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            color: var(--ap-green); 
+        }
+
+        .brand-text h1 {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .brand-text p {
+            font-size: 0.8em;
+            font-weight: 300;
+            margin: 0;
+        }
+
+        .contact-section {
+            font-size: 0.85em;
+            font-weight: 300;
+            display: flex; 
+            align-items: center;
+            gap: 15px; 
+        }
+        
+        .contact-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end; 
+        }
+        .contact-text span {
+            line-height: 1.4;
+        }
+
+        .contact-section strong {
+            color: var(--ap-green); 
+            font-weight: bold;
+        }
+
+        /* CM Photo Styling with External URL */
+        .cm-photo {
+            width: 50px; 
+            height: 50px;
+            border-radius: 50%; 
+            border: 2px solid white; 
+            background-color: white; 
+            background-image: url('https://www.imageshine.in/uploads/gallery/Nara-Chandrababu-Naidu-HD-PNG-Images.png'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* --- 2. Main Login Layout and Form Animations --- */
+        .login-wrapper {
+            flex-grow: 1; 
+            max-width: 1000px;
+            margin: 50px auto;
+            display: flex;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--ap-shadow);
+            overflow: hidden;
+            min-height: 550px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-container {
+            padding: 40px;
+            flex: 1.5; 
+            border-right: 1px solid #ddd;
+        }
+
+        .login-container h2 {
+            color: var(--ap-blue);
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            border-bottom: 2px solid var(--ap-green);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab-button {
+            flex-grow: 1;
+            padding: 15px 10px;
+            border: none;
+            background-color: var(--ap-light-gray);
+            color: var(--ap-dark-text);
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 5px 5px 0 0;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button.active {
+            background-color: white;
+            color: var(--ap-blue);
+            border-bottom: 3px solid var(--ap-green);
+        }
+
+        .login-form {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.5s ease, max-height 0.5s ease;
+        }
+
+        .login-form.active-form {
+            opacity: 1;
+            max-height: 500px; 
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--ap-green);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--ap-blue); 
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #003366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .dept-btn {
+            background-color: var(--ap-green); 
+        }
+        .dept-btn:hover {
+            background-color: #277953;
+        }
+
+        .forgot-link {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: var(--ap-blue);
+            font-size: 0.9em;
+            text-decoration: none;
+        }
+
+        .note {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.85em;
+            color: #777;
+        }
+
+        /* --- 3. Sidebar and Animation (Electric Pole Background Added) --- */
+        .info-sidebar {
+            flex: 1;
+            /* Pole Background Image */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), 
+                              url('https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2020/10/powercut-1601864473.jpg'); 
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-blend-mode: multiply;
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        /* New styling for the icon/CM photo inside the sidebar */
+        .sidebar-cm-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin-bottom: 20px;
+            
+            /* CM Photo inside sidebar */
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYsc1c2fc7YJKkDAjDG9R9MdfFG0xZNkXfYw&s');
+            
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        /* --- 4. Detailed Footer (Further Reduced Size and Enhanced Link Visibility) --- */
+        .gov-footer {
+            /* We use the darkest shade of blue here for the base color */
+            background-color: var(--ap-footer-dark); 
+            color: white;
+            padding: 0; 
+            font-size: 0.9em;
+            
+            /* Background Image setup */
+            background-image: url('https://assets.thehansindia.com/h-upload/2021/02/18/1032006-ap-govt-on-electricity.jpg');
+            background-repeat: no-repeat;
+            background-size: cover; 
+            background-position: center;
+            position: relative; 
+        }
+        
+        /* The Overlay Layer with Transparency and Blur Filter */
+        .gov-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 51, 102, 0.6); 
+            filter: blur(2px); 
+            z-index: 1; 
+        }
+
+        /* Container for Footer Content (Text) - Sits on top of the blur */
+        .footer-content-container {
+            position: relative;
+            z-index: 10; 
+            max-width: 1200px;
+            margin: 0 auto;
+            /* Further reduced top/bottom padding */
+            padding: 10px 20px 0; 
+        }
+
+        /* NEW: Govt Logo Section - full image */
+        .footer-logo-section {
+            height: 50px; 
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/e4/Seal_of_Andhra_Pradesh.png'); 
+            background-size: contain; 
+            background-repeat: no-repeat;
+            background-position: left center;
+            margin-bottom: 10px; 
+        }
+
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr; 
+            gap: 30px;
+            padding-bottom: 10px; 
+        }
+
+        /* Footer Headings - MADE MAX THICKNESS (900) */
+        .footer-column h4 {
+            color: var(--ap-green);
+            font-size: 1.1em;
+            font-weight: 900; /* MAX THICKNESS */
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 3px;
+        }
+
+        /* Contact Details - Thicker and White */
+        .contact-details p {
+            color: white; 
+            font-weight: 700; 
+            margin-bottom: 5px; 
+            line-height: 1.4; 
+        }
+        
+        .contact-details a {
+            color: white; 
+            font-weight: 700; 
+            text-decoration: none;
+        }
+
+        .contact-details a:hover {
+            color: var(--ap-green);
+            text-decoration: underline;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 6px; 
+        }
+
+        /* Important/Quick Links - Thicker and White */
+        .footer-links a {
+            color: white; 
+            font-weight: 600; 
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--ap-green);
+            padding-left: 5px; 
+        }
+        
+        /* Highlighted Copyright Section - Max Size and Thickness */
+        .footer-bottom {
+            text-align: center;
+            
+            /* Background Color for Strong Separation */
+            background-color: #001a33; 
+            
+            /* Attraction/Separation: Thicker Green Border */
+            border-top: 3px solid var(--ap-green); 
+            
+            padding: 10px 20px; 
+            
+            /* Max Size and Max Thickness */
+            font-size: 1em; 
+            color: white; 
+            font-weight: 900; 
+            
+            margin-top: 5px; 
+        }
+    </style>
+</head>
+<body>
+    
+
+    <header class="gov-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon"><i class="fas fa-plug"></i></div>
+                
+                <div class="brand-text">
+                    <h1>APSPDCL Smart Energy Tracker</h1>
+                    <p>Southern Power Distribution Company of A.P. Limited</p>
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <div class="contact-text">
+                    <span>Toll Free: <strong>1912</strong> / 1800-425-155-333</span>
+                    <span>Government of Andhra Pradesh Initiative</span>
+                </div>
+                
+                <div class="cm-photo" title="Hon'ble Chief Minister"></div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="login-wrapper">
+
+        <div class="login-container">
+            <div class="tabs">
+                <button class="tab-button active" onclick="showLogin('user')">HOUSEHOLD USER LOGIN</button>
+                <button class="tab-button" onclick="showLogin('dept')">ELECTRICITY DEPT LOGIN</button>
+            </div>
+
+            <form id="user-form" class="login-form active-form" action="/user_login" method="POST">
+                <h2>Customer Dashboard Access</h2>
+                <div class="input-group">
+                    <label for="serviceId">Service Connection ID</label>
+                    <input type="text" id="serviceId" name="serviceId" placeholder="e.g., 29369" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="input-group">
+                    <label for="endDate">View Consumption Upto Date</label>
+                    <input type="date" id="endDate" name="endDate" required>
+                </div>
+                <button type="submit" class="submit-btn">Login & View Consumption</button>
+                <a href="#" class="forgot-link">Forgot Password / Register</a>
+            </form>
+
+            <form id="dept-form" class="login-form" action="/dept_login" method="POST">
+                <h2>Department Employee Login</h2>
+                <div class="input-group">
+                    <label for="employeeId">Employee ID / User Name</label>
+                    <input type="text" id="employeeId" name="employeeId" placeholder="Employee ID" required>
+                </div>
+                <div class="input-group">
+                    <label for="deptPassword">Password</label>
+                    <input type="password" id="deptPassword" name="deptPassword" required>
+                </div>
+                <div class="input-group">
+                    <label for="captcha">Enter Captcha</label>
+                    <input type="text" id="captcha" name="captcha" placeholder="12A34" required>
+                </div>
+                <button type="submit" class="submit-btn dept-btn">Secure Login</button>
+                <p class="note">Authorized Access Only. For assistance, contact IT Helpdesk.</p>
+            </form>
+        </div>
+
+        <div class="info-sidebar">
+            <div class="sidebar-cm-icon" title="Andhra Pradesh CM"></div>
+            
+            <p>Committed to providing **Reliable Power Distribution**</p>
+            <p>Leveraging **Predictive Analytics** for smart governance.</p>
+        </div>
+    </div>
+
+    <footer class="gov-footer">
+        <div class="footer-content-container">
+            
+            <div class="footer-logo-section" title="Government of Andhra Pradesh Emblem"></div>
+
+            <div class="footer-grid">
+                
+                <div class="footer-column contact-details">
+                    <h4>Contact SOUTHERN POWER DISTRIBUTION COMPANY OF A.P.</h4>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i> 19-13-65/A Srinivasapuram Tiruchanoor Road<br>
+                        TIRUPATI - 517 503<br>
+                        Tirupati (Dist), A.P., INDIA
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i> Email: <a href="mailto:customercare@apspdcl.in">customercare@apspdcl.in</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-phone-alt"></i> Toll Free: 1912 / 1800-425-155-333
+                    </p>
+                    <p>GSTIN : 37AAHCS4056Q2ZM</p>
+                </div>
+                
+                <div class="footer-column footer-links">
+                    <h4>Important Links</h4>
+                    <ul>
+                        <li><a href="#">OFFICIAL MAIL LOGIN</a></li>
+                        <li><a href="#">ELECTRICITY TARIFF</a></li>
+                        <li><a href="#">FAQ'S</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Citizen Charter</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Site Map</a></li>
+                        <li><a href="#">Hierarchy</a></li>
+                        <li><a href="#">Best Practices</a></li>
+                        <li><a href="#">Material Stock Position</a></li>
+                        <li><a href="#">National Feeder Monitoring System (NFMS)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p><strong>© Copyright 2025. APSPDCL. All rights reserved. | Site best viewed in 1024x768 resolution.</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        function showLogin(type) {
+            const userForm = document.getElementById('user-form');
+            const deptForm = document.getElementById('dept-form');
+            const userTab = document.querySelector('.tab-button:nth-child(1)');
+            const deptTab = document.querySelector('.tab-button:nth-child(2)');
+
+            if (type === 'user') {
+                userForm.classList.add('active-form');
+                deptForm.classList.remove('active-form');
+                userTab.classList.add('active');
+                deptTab.classList.remove('active');
+            } else {
+                deptForm.classList.add('active-form');
+                userForm.classList.remove('active-form');
+                deptTab.classList.add('active');
+                userTab.classList.remove('active');
+            }
+        }
+
+        // Set default end date for the user form to today (optional)
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const dateInput = document.getElementById('endDate');
+            if (dateInput) {
+                const today = new Date();
+                const dd = String(today.getDate()).padStart(2, '0');
+                const mm = String(today.getMonth() + 1).padStart(2, '0'); // January is 0!
+                const yyyy = today.getFullYear();
+                dateInput.value = yyyy + '-' + mm + '-' + dd;
+            }
+        });
+    </script>
+</body>
+</html>

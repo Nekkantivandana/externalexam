@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APSPDCL | Customer Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+
+<style>
+:root {
+    --ap-blue: #004c99;
+    --ap-green: #38a169;
+    --ap-light-gray: #f4f7f9;
+    --ap-dark-text: #333;
+    --ap-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--ap-light-gray);
+    color: var(--ap-dark-text);
+}
+
+.gov-header {
+    background: var(--ap-blue);
+    color: white;
+    padding: 12px 0;
+    box-shadow: var(--ap-shadow);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: white;
+    color: var(--ap-green);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4em;
+    margin-right: 15px;
+}
+
+.brand-text h1 { font-size: 1.4em; }
+.brand-text p { font-size: 0.85em; opacity: 0.85; }
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.main-content, .card {
+    background: white;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: var(--ap-shadow);
+}
+
+.card {
+    border-left: 5px solid var(--ap-green);
+}
+
+.card h3 {
+    color: var(--ap-blue);
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+}
+
+.value {
+    font-size: 1.9em;
+    font-weight: bold;
+    color: var(--ap-green);
+}
+
+.subtitle {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.sidebar-analytics {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-section h3 {
+    margin-top: 15px;
+    color: var(--ap-blue);
+}
+
+@media (max-width: 900px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="gov-header">
+<div class="header-content">
+    <div class="logo-section">
+        <div class="logo-icon"><i class="fas fa-plug"></i></div>
+        <div class="brand-text">
+            <h1>Customer Energy Dashboard</h1>
+            <p>APSPDCL Smart Energy Tracker | Service ID: {{ service_id }}</p>
+        </div>
+    </div>
+    <a href="{{ url_for('index') }}" style="color:white;text-decoration:none;font-weight:bold;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+</div>
+</header>
+
+<!-- ================= DASHBOARD ================= -->
+<div class="dashboard-container">
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <h2><i class="fas fa-chart-area"></i> Energy Consumption Trends</h2>
+
+    <div class="chart-section">
+        <h3>Daily Consumption – {{ target_month }}</h3>
+        <canvas id="consumptionChart" height="110"></canvas>
+    </div>
+
+    <div class="chart-section">
+        <div class="card" style="border-left-color:var(--ap-blue)">
+            <h3>Total Monthly Consumption</h3>
+            <span class="value" style="color:var(--ap-blue)">
+                {{ total_monthly_kwh }} kWh
+            </span>
+            <p class="subtitle">Calculated from meter readings</p>
+        </div>
+    </div>
+
+    <div class="chart-section">
+        <div class="card">
+            <h3>Current Month Bill</h3>
+            <span class="value">₹ {{ current_month_bill }}</span>
+            <p class="subtitle">Tariff based electricity billing</p>
+        </div>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar-analytics">
+
+    <div class="card" style="background:var(--ap-blue);color:white;border-left-color:white">
+        <h3 style="color:white">Next Month Prediction</h3>
+        <span class="value" style="color:#ffcc00">{{ predicted_kwh }} kWh</span>
+        <p class="subtitle" style="color:#eaeaea">
+            Estimated Bill: ₹ {{ predicted_bill }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Energy Saving Suggestions</h3>
+        <ul style="padding-left:18px">
+            {% for tip in suggestions %}
+            <li style="margin-bottom:6px">{{ tip }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Government Schemes</h3>
+        <ul style="padding-left:18px">
+            {% for scheme in schemes %}
+            <li>
+                <b>{{ scheme.name }}</b><br>
+                <span class="subtitle">{{ scheme.benefit }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+</div>
+
+<!-- ================= CHIEF MINISTER MESSAGE (BOTTOM CENTER) ================= -->
+<div style="max-width:900px;margin:40px auto;padding:0 20px;">
+    <div class="card" style="border-left:6px solid var(--ap-blue);text-align:center;background:#f9fbff">
+        <h3>
+            <i class="fas fa-leaf" style="color:var(--ap-green)"></i>
+            Hon’ble Chief Minister’s Message
+        </h3>
+
+        <p style="font-size:1em;line-height:1.7;margin:15px 0;">
+            “Energy conservation is not just a responsibility — it is a commitment
+            towards a sustainable future. By adopting smart energy practices,
+            renewable energy solutions, and data-driven decision-making, every
+            household can contribute to reducing carbon emissions and strengthening
+            our state’s energy security.”
+        </p>
+
+        <p style="font-weight:bold;color:var(--ap-blue);margin-bottom:10px;">
+            — Hon’ble Chief Minister,<br>
+            Government of Andhra Pradesh
+        </p>
+
+        <p class="subtitle">
+            This Smart Energy Tracker aligns with Andhra Pradesh’s green energy
+            mission and sustainable development goals.
+        </p>
+    </div>
+</div>
+
+<!-- ================= CHART SCRIPT ================= -->
+<script>
+const labels = {{ chart_labels | tojson }};
+const dataValues = {{ chart_data | tojson }};
+const ctx = document.getElementById('consumptionChart').getContext('2d');
+
+if (labels.length > 0) {
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Daily Consumption (kWh)',
+                data: dataValues,
+                backgroundColor: 'rgba(0, 76, 153, 0.8)',
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true, title: { display: true, text: 'kWh' } },
+                x: { title: { display: true, text: 'Date' } }
+            }
+        }
+    });
+} else {
+    document.getElementById('consumptionChart').parentElement.innerHTML =
+        "<p style='color:red;font-weight:bold'>No consumption data available.</p>";
+}
+</script>
+
+</body>
+</html>

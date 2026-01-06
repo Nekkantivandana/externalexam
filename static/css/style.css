@@ -1,0 +1,264 @@
+/* --- 0. Global Reset and Variables --- */
+:root {
+    --ap-blue: #004c99;      /* Deep Corporate Blue */
+    --ap-green: #38a169;     /* Official Green/Energy Color */
+    --ap-light-gray: #f4f7f9;
+    --ap-dark-text: #333;
+    --ap-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--ap-light-gray);
+    color: var(--ap-dark-text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- 1. Top Government Header (The Official Banner) --- */
+.gov-header {
+    background-color: var(--ap-blue);
+    color: white;
+    padding: 10px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 50px; /* Adjust size based on your logo */
+    height: 50px;
+    margin-right: 15px;
+    background-color: white; /* Placeholder background */
+    border-radius: 50%;
+}
+
+.brand-text h1 {
+    font-size: 1.4em;
+    font-weight: 700;
+    margin: 0;
+}
+
+.brand-text p {
+    font-size: 0.8em;
+    font-weight: 300;
+    margin: 0;
+}
+
+.contact-section {
+    font-size: 0.85em;
+    font-weight: 300;
+}
+
+.contact-section strong {
+    color: var(--ap-green); /* Highlight the toll-free number */
+    font-weight: bold;
+}
+
+/* --- 2. Main Login Layout --- */
+.login-wrapper {
+    flex-grow: 1; /* Pushes footer down */
+    max-width: 1000px;
+    margin: 50px auto;
+    display: flex;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: var(--ap-shadow);
+    overflow: hidden;
+    min-height: 550px;
+}
+
+/* Login Form Area */
+.login-container {
+    padding: 40px;
+    flex: 1.5; /* Takes up more space */
+    border-right: 1px solid #ddd;
+}
+
+.login-container h2 {
+    color: var(--ap-blue);
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    border-bottom: 2px solid var(--ap-green);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Tabs for User/Dept Login */
+.tabs {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ddd;
+}
+
+.tab-button {
+    flex-grow: 1;
+    padding: 15px 10px;
+    border: none;
+    background-color: var(--ap-light-gray);
+    color: var(--ap-dark-text);
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 5px 5px 0 0;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-button:hover {
+    background-color: #e5e5e5;
+}
+
+.tab-button.active {
+    background-color: white;
+    color: var(--ap-blue);
+    border-bottom: 3px solid var(--ap-green);
+}
+
+/* Form Styling */
+.login-form {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.5s ease, max-height 0.5s ease;
+}
+
+.login-form.active-form {
+    opacity: 1;
+    max-height: 500px; /* Adjust to fit content */
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.9em;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--ap-green);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.2);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--ap-blue);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    text-transform: uppercase;
+}
+
+.submit-btn:hover {
+    background-color: #003366;
+    transform: translateY(-1px);
+}
+
+.dept-btn {
+    background-color: var(--ap-green); /* Department button is green */
+}
+.dept-btn:hover {
+    background-color: #277953;
+}
+
+.forgot-link {
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+    color: var(--ap-blue);
+    font-size: 0.9em;
+    text-decoration: none;
+}
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.note {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.85em;
+    color: #777;
+}
+
+/* --- 3. Sidebar (The Electric Pole and Animation) --- */
+.info-sidebar {
+    flex: 1;
+    background: linear-gradient(135deg, var(--ap-blue), #007bff);
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.electric-pole-icon {
+    font-size: 6em;
+    margin-bottom: 20px;
+    /* Subtle pulsing animation */
+    animation: pulse 2s infinite ease-in-out; 
+    color: #ffd700; /* Gold color for the bolt */
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.info-sidebar p {
+    font-size: 1.1em;
+    margin-top: 15px;
+    line-height: 1.4;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.9; }
+}
+
+
+/* --- 4. Footer --- */
+.gov-footer {
+    background-color: #333;
+    color: #bbb;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.8em;
+}
